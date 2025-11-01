@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux Terminal Commands</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #300a24;
+            font-family: 'Ubuntu Mono', 'Courier New', monospace;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .terminal-window {
+            background: #300a24;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .terminal-header {
+            background: #2d2d2d;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .terminal-button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .close { background: #ff5f56; }
+        .minimize { background: #ffbd2e; }
+        .maximize { background: #27c93f; }
+
+        .terminal-title {
+            color: #ccc;
+            font-size: 13px;
+            margin-left: 10px;
+        }
+
+        .terminal-body {
+            padding: 20px;
+            color: #fff;
+            font-size: 14px;
+            line-height: 1.6;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .prompt {
+            color: #8ae234;
+            font-weight: bold;
+        }
+
+        .user {
+            color: #8ae234;
+        }
+
+        .host {
+            color: #8ae234;
+        }
+
+        .path {
+            color: #729fcf;
+            font-weight: bold;
+        }
+
+        .command {
+            color: #fff;
+        }
+
+        .output {
+            color: #d3d7cf;
+            margin-left: 0;
+        }
+
+        .line {
+            margin-bottom: 4px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 16px;
+            background: #fff;
+            animation: blink 1s infinite;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="terminal-window">
+        <div class="terminal-header">
+            <div class="terminal-button close"></div>
+            <div class="terminal-button minimize"></div>
+            <div class="terminal-button maximize"></div>
+            <span class="terminal-title">abdatatri@vbox: ~</span>
+        </div>
+        <div class="terminal-body">
+            <!-- Section 1: Change to Documents -->
+            <div class="section">
+                <div class="line">
+                    <span class="user">abdatatri</span><span class="prompt">@</span><span class="host">vbox</span><span class="prompt">:~$ </span><span class="command">cd Documents</span>
+                </div>
+                <div class="line">
+                    <span class="user">abdatatri</span><span class="prompt">@</span><span class="host">vbox</span><span class="prompt">:</span><span class="path">~/Documents</span><span class="prompt">$ </span>
+                </div>
+            </div>
+
+            <!-- Section 2: Create directories -->
+            <div class="section">
+                <div class="line">
+                    <span class="user">abdatatri</span><span class="prompt">@</span><span class="host">vbox</span><span class="prompt">:~$ </span><span class="command">mkdir Dir1</span>
+                </div>
+                <div class="line">
+                    <span class="user">abdatatri</span><span class="prompt">@</span><span class="host">vbox</span><span class="prompt">:~$ </span><span class="command">mkdir Dir2</span>
+                </div>
+                <div class="line">
+                    <span class="user">abdatatri</span><span class="prompt">@</span><span class="host">vbox</span><span class="prompt">:~$ </span><span class="command">ls</span>
+                </div>
+                <div class="line output">Desktop  Dir2     Downloads  mohammad   newtest.txt  Public     test_2.txt</div>
+                <div class="line output">Dir1     Documents  ls       Music      Pictures     Templates  Videos</div>
+            </div>
+
+            <!-- Section 3: Create file in Dir1 -->
+            <div class="section">
+                <div class="line">
+                    <span class="user">abdatatri</span><span class="prompt">@</span><span class="host">vbox</span><span class="prompt">:</span><span class="path">~/Dir1</span><span class="prompt">$ </span><span class="command">touch mohammad.txt</span>
+                </div>
+                <div class="line">
+                    <span class="user">abdatatri</span><span class="prompt">@</span><span class="host">vbox</span><span class="prompt">:</span><span class="path">~/Dir1</span><span class="prompt">$ </span><span class="command">ls</span>
+                </div>
+                <div class="line output">mohammad.txt</div>
+            </div>
+
+            <!-- Section 4: Create subdirectory in Dir2 -->
+            <div class="section">
+                <div class="line">
+                    <span class="user">abdatatri</span><span class="prompt">@</span><span class="host">vbox</span><span class="prompt">:</span><span class="path">~/Dir2</span><span class="prompt">$ </span><span class="command">mkdir dir21</span>
+                </div>
+                <div class="line">
+                    <span class="user">abdatatri</span><span class="prompt">@</span><span class="host">vbox</span><span class="prompt">:</span><span class="path">~/Dir2</span><span class="prompt">$ </span><span class="command">ls</span>
+                </div>
+                <div class="line output">dir21</div>
+            </div>
+
+            <!-- Section 5: Copy file -->
+            <div class="section">
+                <div class="line">
+                    <span class="user">abdatatri</span><span class="prompt">@</span><span class="host">vbox</span><span class="prompt">:~$ </span><span class="command">cp Dir1/mohammad.txt Dir2/dir21</span>
+                </div>
+                <div class="line">
+                    <span class="user">abdatatri</span><span class="prompt">@</span><span class="host">vbox</span><span class="prompt">:~$ </span><span class="command">cd Dir2</span>
+                </div>
+                <div class="line">
+                    <span class="user">abdatatri</span><span class="prompt">@</span><span class="host">vbox</span><span class="prompt">:</span><span class="path">~/Dir2</span><span class="prompt">$ </span><span class="command">cd dir21</span>
+                </div>
+                <div class="line">
+                    <span class="user">abdatatri</span><span class="prompt">@</span><span class="host">vbox</span><span class="prompt">:</span><span class="path">~/Dir2/dir21</span><span class="prompt">$ </span><span class="command">ls</span>
+                </div>
+                <div class="line output">mohammad.txt</div>
+            </div>
+
+            <!-- Section 6: Rename file -->
+            <div class="section">
+                <div class="line">
+                    <span class="user">abdatatri</span><span class="prompt">@</span><span class="host">vbox</span><span class="prompt">:</span><span class="path">~/Dir2/dir21</span><span class="prompt">$ </span><span class="command">mv mohammad.txt test.txt</span>
+                </div>
+                <div class="line">
+                    <span class="user">abdatatri</span><span class="prompt">@</span><span class="host">vbox</span><span class="prompt">:</span><span class="path">~/Dir2/dir21</span><span class="prompt">$ </span><span class="command">ls</span>
+                </div>
+                <div class="line output">test.txt</div>
+            </div>
+
+            <!-- Cursor -->
+            <div class="line">
+                <span class="user">abdatatri</span><span class="prompt">@</span><span class="host">vbox</span><span class="prompt">:</span><span class="path">~/Dir2/dir21</span><span class="prompt">$ </span><span class="cursor"></span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
